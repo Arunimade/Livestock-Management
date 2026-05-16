@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>BovineID — Livestock Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#FAFAF7;--paper:#F4F1E8;--paper2:#EDE8D8;
+  --brown-900:#2D1F0E;--brown-800:#3D2B14;--brown-700:#56391B;
+  --brown-600:#7A5228;--brown-500:#9B6A3A;--brown-400:#C28B5E;
+  --brown-200:#E8CCA8;--brown-100:#F5E8D4;--brown-50:#FDF8F0;
+  --teal-900:#0D2B2B;--teal-700:#1A5252;--teal-500:#267A7A;
+  --teal-300:#5AADAD;--teal-100:#D4EFEF;--teal-50:#EEF9F9;
+  --red-600:#C0392B;--red-100:#FDECEA;
+  --green-600:#27AE60;--green-100:#E9F7EF;
+  --amber-600:#D4900A;--amber-100:#FEF9E7;
+  --blue-600:#2471A3;--blue-100:#EAF4FB;
+  --text:#1A1209;--text2:#4A3520;--text3:#7A6550;--text4:#A89880;
+  --border:rgba(122,82,40,0.13);--border2:rgba(122,82,40,0.22);
+  --shadow-xs:0 1px 4px rgba(45,31,14,0.07);
+  --shadow-sm:0 2px 10px rgba(45,31,14,0.09);
+  --shadow-md:0 6px 24px rgba(45,31,14,0.12);
+  --shadow-lg:0 16px 48px rgba(45,31,14,0.16);
+  --r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:24px;
+}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  position:fixed;top:0;left:0;width:240px;height:100vh;
+  background:var(--brown-900);color:white;
+  display:flex;flex-direction:column;z-index:200;
+  transition:transform 0.3s ease;
+}
+.sidebar-logo{
+  padding:24px 20px 20px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.logo-mark{
+  font-family:'Lora',serif;font-size:22px;font-weight:700;color:white;
+  display:flex;align-items:center;gap:8px;margin-bottom:3px;
+}
+.logo-mark span{color:var(--brown-400)}
+.logo-sub{font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:1.5px;text-transform:uppercase}
+.nav{flex:1;padding:16px 10px;overflow-y:auto}
+.nav-section-label{
+  font-size:10px;letter-spacing:1.4px;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);padding:8px 10px 6px;margin-top:8px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:var(--r-sm);
+  cursor:pointer;transition:all 0.18s;
+  font-size:13.5px;font-weight:500;color:rgba(255,255,255,0.65);
+  margin-bottom:2px;
+}
+.nav-item:hover{background:rgba(255,255,255,0.07);color:white}
+.nav-item.active{background:var(--brown-600);color:white}
+.nav-item .nav-icon{font-size:16px;width:20px;text-align:center}
+.nav-badge{
+  margin-left:auto;background:var(--brown-500);color:white;
+  font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;
+}
+.sidebar-footer{
+  padding:16px 20px;border-top:1px solid rgba(255,255,255,0.08);
+  font-size:11px;color:rgba(255,255,255,0.3);
+}
+
+/* ── MAIN LAYOUT ── */
+.app-wrap{margin-left:240px;min-height:100vh}
+.topbar{
+  background:white;border-bottom:1px solid var(--border);
+  padding:0 28px;height:58px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;box-shadow:var(--shadow-xs);
+}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.page-title{font-family:'Lora',serif;font-size:18px;font-weight:600;color:var(--brown-900)}
+.page-breadcrumb{font-size:12px;color:var(--text3)}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.topbar-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:var(--r-sm);
+  font-size:13px;font-weight:600;cursor:pointer;border:none;
+  font-family:'Outfit',sans-serif;transition:all 0.18s;
+}
+.btn-primary{background:var(--brown-600);color:white}
+.btn-primary:hover{background:var(--brown-700)}
+.btn-outline{background:white;color:var(--brown-700);border:1px solid var(--border2)}
+.btn-outline:hover{background:var(--paper)}
+.btn-danger{background:var(--red-600);color:white}
+.btn-success{background:var(--green-600);color:white}
+.btn-sm{padding:6px 11px;font-size:12px}
+.btn-icon{padding:8px;border-radius:var(--r-sm);background:none;border:none;cursor:pointer;color:var(--text3);font-size:16px;transition:all 0.15s}
+.btn-icon:hover{background:var(--paper);color:var(--text)}
+
+.content{padding:28px}
+
+/* ── PAGES ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── STATS CARDS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:28px}
+.stat-card{
+  background:white;border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:20px 22px;
+  box-shadow:var(--shadow-xs);position:relative;overflow:hidden;
+}
+.stat-card::before{
+  content:'';position:absolute;top:-20px;right:-20px;
+  width:80px;height:80px;border-radius:50%;opacity:0.08;
+}
+.stat-card.s-cattle::before{background:var(--brown-500)}
+.stat-card.s-buffalo::before{background:var(--teal-500)}
+.stat-card.s-health::before{background:var(--green-600)}
+.stat-card.s-alert::before{background:var(--amber-600)}
+.stat-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:6px}
+.stat-val{font-family:'Lora',serif;font-size:32px;font-weight:700;color:var(--brown-900);line-height:1}
+.stat-sub{font-size:12px;color:var(--text3);margin-top:4px}
+.stat-icon{font-size:24px;position:absolute;top:18px;right:18px;opacity:0.7}
+
+/* ── FILTER BAR ── */
+.filter-bar{
+  display:flex;align-items:center;gap:10px;
+  background:white;border:1px solid var(--border);
+  border-radius:var(--r-md);padding:10px 14px;
+  margin-bottom:20px;flex-wrap:wrap;box-shadow:var(--shadow-xs);
+}
+.filter-bar input,.filter-bar select{
+  font-family:'Outfit',sans-serif;font-size:13px;
+  border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:7px 11px;background:var(--paper);color:var(--text);outline:none;
+  transition:border 0.18s;
+}
+.filter-bar input:focus,.filter-bar select:focus{border-color:var(--brown-500)}
+.filter-bar input{flex:1;min-width:160px}
+.filter-bar select{min-width:120px}
+.filter-label{font-size:12px;font-weight:600;color:var(--text3);white-space:nowrap}
+
+/* ── TABLE ── */
+.table-wrap{
+  background:white;border:1px solid var(--border);
+  border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-xs);
+}
+.table-head{
+  padding:14px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--paper);
+}
+.table-head h3{font-family:'Lora',serif;font-size:16px;font-weight:600;color:var(--brown-900)}
+.tbl-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:700px}
+thead th{
+  background:var(--paper2);padding:11px 14px;
+  text-align:left;font-weight:600;color:var(--text2);
+  font-size:11px;text-transform:uppercase;letter-spacing:0.6px;
+  border-bottom:1px solid var(--border);white-space:nowrap;
+}
+tbody tr{border-bottom:1px solid rgba(122,82,40,0.06);transition:background 0.14s;cursor:pointer}
+tbody tr:hover{background:var(--paper)}
+tbody tr:last-child{border-bottom:none}
+tbody td{padding:11px 14px;vertical-align:middle}
+.td-name{font-weight:600;color:var(--brown-900);font-size:14px}
+.td-id{font-size:11px;color:var(--text3);font-weight:500;font-family:monospace;background:var(--paper);padding:2px 6px;border-radius:4px}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-cattle{background:var(--brown-100);color:var(--brown-700)}
+.badge-buffalo{background:var(--teal-100);color:var(--teal-700)}
+.badge-dairy{background:#FFF3E0;color:#E65100}
+.badge-beef{background:#FCE4EC;color:#C62828}
+.badge-draft{background:var(--blue-100);color:var(--blue-600)}
+.badge-meat{background:#F3E5F5;color:#6A1B9A}
+.badge-healthy{background:var(--green-100);color:var(--green-600)}
+.badge-sick{background:var(--red-100);color:var(--red-600)}
+.badge-pregnant{background:#FFF3E0;color:#F57F17}
+.badge-lactating{background:var(--teal-50);color:var(--teal-700)}
+.badge-weaning{background:#F3E5F5;color:#6A1B9A}
+.badge-dry{background:var(--paper);color:var(--text3)}
+
+/* ── MODAL / DRAWER ── */
+.overlay{
+  position:fixed;inset:0;background:rgba(20,12,5,0.5);
+  z-index:400;display:flex;align-items:flex-start;justify-content:flex-end;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+  backdrop-filter:blur(2px);
+}
+.overlay.open{opacity:1;pointer-events:all}
+.drawer{
+  background:white;width:min(560px,100vw);height:100vh;
+  overflow-y:auto;box-shadow:var(--shadow-lg);
+  transform:translateX(100%);transition:transform 0.32s cubic-bezier(0.16,1,0.3,1);
+}
+.overlay.open .drawer{transform:translateX(0)}
+.drawer-header{
+  padding:22px 24px 18px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;background:white;z-index:10;
+}
+.drawer-title{font-family:'Lora',serif;font-size:20px;font-weight:700;color:var(--brown-900)}
+.drawer-body{padding:24px}
+
+/* ── FORM ── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid.full{grid-template-columns:1fr}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.span2{grid-column:span 2}
+.form-label{font-size:12px;font-weight:600;color:var(--text2);letter-spacing:0.3px}
+.form-label .req{color:var(--red-600)}
+.form-input,.form-select,.form-textarea{
+  font-family:'Outfit',sans-serif;font-size:13.5px;
+  border:1.5px solid var(--border2);border-radius:var(--r-sm);
+  padding:10px 13px;background:white;color:var(--text);
+  outline:none;transition:all 0.18s;width:100%;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{
+  border-color:var(--brown-500);box-shadow:0 0 0 3px rgba(155,106,58,0.12);
+}
+.form-textarea{resize:vertical;min-height:80px}
+.form-hint{font-size:11px;color:var(--text3)}
+.form-section{
+  margin-bottom:22px;
+}
+.form-section-title{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;
+  color:var(--text3);border-bottom:1px solid var(--border);
+  padding-bottom:8px;margin-bottom:14px;
+}
+.form-actions{
+  display:flex;gap:10px;padding:18px 24px;
+  border-top:1px solid var(--border);
+  background:var(--paper);
+}
+.radio-group{display:flex;gap:8px;flex-wrap:wrap}
+.radio-opt{
+  display:flex;align-items:center;gap:6px;
+  padding:7px 13px;border-radius:var(--r-sm);border:1.5px solid var(--border2);
+  cursor:pointer;font-size:13px;font-weight:500;color:var(--text2);
+  transition:all 0.16s;user-select:none;
+}
+.radio-opt:has(input:checked){border-color:var(--brown-500);background:var(--brown-50);color:var(--brown-700)}
+.radio-opt input{display:none}
+.img-upload-zone{
+  border:2px dashed var(--border2);border-radius:var(--r-md);
+  padding:28px;text-align:center;cursor:pointer;
+  transition:all 0.2s;background:var(--paper);
+}
+.img-upload-zone:hover{border-color:var(--brown-400);background:var(--brown-50)}
+.img-upload-zone input{display:none}
+.img-preview{
+  width:100%;max-height:180px;object-fit:cover;
+  border-radius:var(--r-md);margin-top:8px;display:none;
+}
+
+/* ── DETAIL VIEW ── */
+.detail-hero{
+  background:linear-gradient(135deg,var(--brown-800),var(--brown-600));
+  border-radius:var(--r-xl);padding:28px;margin-bottom:22px;
+  color:white;position:relative;overflow:hidden;
+}
+.detail-hero::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:160px;height:160px;border-radius:50%;
+  background:rgba(255,255,255,0.05);
+}
+.detail-hero.buffalo-hero{background:linear-gradient(135deg,var(--teal-900),var(--teal-700))}
+.detail-hero h2{font-family:'Lora',serif;font-size:26px;font-weight:700;margin-bottom:4px}
+.detail-hero p{font-size:13px;opacity:0.75;margin-bottom:16px}
+.hero-badges{display:flex;gap:8px;flex-wrap:wrap}
+.hero-badge{background:rgba(255,255,255,0.15);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:500}
+
+.specs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:22px}
+.spec-card{background:white;border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px}
+.spec-card .sp-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-bottom:3px}
+.spec-card .sp-val{font-size:15px;font-weight:600;color:var(--brown-900)}
+
+/* ── HEALTH LOG ── */
+.health-log{background:white;border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.health-log-head{padding:14px 18px;border-bottom:1px solid var(--border);background:var(--paper);display:flex;align-items:center;justify-content:space-between}
+.health-log-head h4{font-family:'Lora',serif;font-size:15px;font-weight:600;color:var(--brown-900)}
+.log-item{padding:13px 18px;border-bottom:1px solid rgba(122,82,40,0.07);display:flex;gap:14px;align-items:flex-start}
+.log-item:last-child{border-bottom:none}
+.log-dot{width:10px;height:10px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.log-dot.vacc{background:var(--green-600)}
+.log-dot.treat{background:var(--blue-600)}
+.log-dot.exam{background:var(--amber-600)}
+.log-dot.note{background:var(--text4)}
+.log-content{flex:1}
+.log-type{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3)}
+.log-desc{font-size:13.5px;color:var(--text);margin:2px 0 3px}
+.log-meta{font-size:11px;color:var(--text3)}
+.empty-state{text-align:center;padding:40px 20px;color:var(--text3)}
+.empty-state .es-icon{font-size:36px;margin-bottom:10px}
+.empty-state h4{font-family:'Lora',serif;font-size:17px;color:var(--text2);margin-bottom:6px}
+.empty-state p{font-size:13px}
+
+/* ── DASHBOARD ── */
+.section-title{font-family:'Lora',serif;font-size:17px;font-weight:700;color:var(--brown-900);margin-bottom:14px}
+.dash-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.dash-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.card{background:white;border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-xs)}
+
+/* ── ALERTS ── */
+.alert{display:flex;gap:12px;padding:13px 16px;border-radius:var(--r-md);margin-bottom:8px;align-items:flex-start}
+.alert-warn{background:var(--amber-100);border:1px solid rgba(212,144,10,0.25)}
+.alert-info{background:var(--blue-100);border:1px solid rgba(36,113,163,0.2)}
+.alert-success{background:var(--green-100);border:1px solid rgba(39,174,96,0.25)}
+.alert-danger{background:var(--red-100);border:1px solid rgba(192,57,43,0.25)}
+.alert-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.alert-content h5{font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px}
+.alert-content p{font-size:12px;color:var(--text2)}
+
+/* ── MILK LOG ── */
+.milk-entry{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.milk-entry:last-child{border-bottom:none}
+.milk-date{font-size:12px;color:var(--text3);min-width:90px}
+.milk-bar-wrap{flex:1;background:var(--paper);border-radius:4px;height:10px;overflow:hidden}
+.milk-bar{height:100%;background:var(--teal-300);border-radius:4px;transition:width 0.5s ease}
+.milk-val{font-size:13px;font-weight:600;color:var(--teal-700);min-width:55px;text-align:right}
+
+/* ── RESPONSIVE ── */
+.mobile-menu-btn{display:none;background:none;border:none;font-size:22px;cursor:pointer;color:var(--text2)}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:150}
+
+.tag-input-wrap{display:flex;flex-wrap:wrap;gap:6px;border:1.5px solid var(--border2);border-radius:var(--r-sm);padding:8px;min-height:44px;cursor:text}
+.tag-input-wrap:focus-within{border-color:var(--brown-500)}
+.tag-chip{background:var(--brown-100);color:var(--brown-700);padding:3px 8px;border-radius:20px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:4px}
+.tag-chip button{background:none;border:none;cursor:pointer;color:inherit;font-size:12px;padding:0;line-height:1}
+.tag-chip-input{border:none;outline:none;font-family:'Outfit',sans-serif;font-size:13px;flex:1;min-width:80px;background:transparent}
+
+/* chart placeholder */
+.mini-chart{display:flex;align-items:flex-end;gap:4px;height:60px;margin-top:10px}
+.bar{flex:1;border-radius:4px 4px 0 0;background:var(--brown-200);min-height:4px;transition:height 0.4s ease}
+.bar.highlight{background:var(--brown-500)}
+
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-overlay{display:block;opacity:0;pointer-events:none;transition:opacity 0.3s}
+  .sidebar-overlay.open{opacity:1;pointer-events:all}
+  .app-wrap{margin-left:0}
+  .mobile-menu-btn{display:block}
+  .dash-grid{grid-template-columns:1fr}
+  .dash-grid-3{grid-template-columns:1fr 1fr}
+  .form-grid{grid-template-columns:1fr}
+  .form-group.span2{grid-column:span 1}
+}
+@media(max-width:540px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .dash-grid-3{grid-template-columns:1fr}
+  .content{padding:16px}
+  .specs-grid{grid-template-columns:1fr 1fr}
+}
+
+/* Animations */
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.anim{animation:slideIn 0.35s ease both}
+.anim-d1{animation-delay:0.04s}.anim-d2{animation-delay:0.08s}
+.anim-d3{animation-delay:0.12s}.anim-d4{animation-delay:0.16s}
+.anim-d5{animation-delay:0.20s}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR OVERLAY (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">🐄 Bovine<span>ID</span></div>
+    <div class="logo-sub">Livestock Management</div>
+  </div>
+  <div class="nav">
+    <div class="nav-section-label">Main</div>
+    <div class="nav-item active" onclick="navTo('dashboard')">
+      <span class="nav-icon">🏠</span> Dashboard
+    </div>
+    <div class="nav-item" onclick="navTo('animals')">
+      <span class="nav-icon">🐄</span> All Animals
+      <span class="nav-badge" id="navCount">0</span>
+    </div>
+    <div class="nav-section-label">Manage</div>
+    <div class="nav-item" onclick="navTo('register')">
+      <span class="nav-icon">➕</span> Register Animal
+    </div>
+    <div class="nav-item" onclick="navTo('health')">
+      <span class="nav-icon">🩺</span> Health Records
+    </div>
+    <div class="nav-item" onclick="navTo('milk')">
+      <span class="nav-icon">🥛</span> Milk Log
+    </div>
+    <div class="nav-section-label">Reference</div>
+    <div class="nav-item" onclick="navTo('breeds')">
+      <span class="nav-icon">📖</span> Breed Guide
+    </div>
+    <div class="nav-item" onclick="navTo('reports')">
+      <span class="nav-icon">📊</span> Reports
+    </div>
+  </div>
+  <div class="sidebar-footer">BovineID v2.0 · Data saved locally</div>
+</nav>
+
+<!-- APP WRAPPER -->
+<div class="app-wrap">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+      <div>
+        <div class="page-title" id="pageTitle">Dashboard</div>
+        <div class="page-breadcrumb" id="pageBreadcrumb">Overview</div>
+      </div>
+    </div>
+    <div class="topbar-right" id="topbarRight">
+      <button class="topbar-btn btn-primary" onclick="openDrawer('add')">＋ Register Animal</button>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ══════════════ DASHBOARD ══════════════ -->
+    <div class="page active" id="page-dashboard">
+      <div class="stats-grid anim">
+        <div class="stat-card s-cattle">
+          <div class="stat-label">Total Cattle</div>
+          <div class="stat-val" id="ds-cattle">0</div>
+          <div class="stat-sub" id="ds-cattle-sub">Registered</div>
+          <div class="stat-icon">🐄</div>
+        </div>
+        <div class="stat-card s-buffalo">
+          <div class="stat-label">Total Buffalo</div>
+          <div class="stat-val" id="ds-buffalo">0</div>
+          <div class="stat-sub" id="ds-buffalo-sub">Registered</div>
+          <div class="stat-icon">🦬</div>
+        </div>
+        <div class="stat-card s-health">
+          <div class="stat-label">Healthy</div>
+          <div class="stat-val" id="ds-healthy">0</div>
+          <div class="stat-sub">Good condition</div>
+          <div class="stat-icon">✅</div>
+        </div>
+        <div class="stat-card s-alert">
+          <div class="stat-label">Need Attention</div>
+          <div class="stat-val" id="ds-alert">0</div>
+          <div class="stat-sub">Sick / Pregnant</div>
+          <div class="stat-icon">⚠️</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div>
+          <div class="section-title">Recent Animals</div>
+          <div class="table-wrap anim anim-d1">
+            <div class="tbl-scroll">
+              <table>
+                <thead><tr>
+                  <th>ID</th><th>Name</th><th>Type</th><th>Breed</th><th>Status</th>
+                </tr></thead>
+                <tbody id="dash-recent-tbody">
+                  <tr><td colspan="5"><div class="empty-state"><div class="es-icon">🐄</div><p>No animals registered yet</p></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="section-title">Alerts & Reminders</div>
+          <div id="dash-alerts" class="anim anim-d2">
+            <div class="alert alert-info">
+              <div class="alert-icon">💡</div>
+              <div class="alert-content"><h5>Getting Started</h5><p>Register your first animal to see alerts and reminders here.</p></div>
+            </div>
+          </div>
+          <div class="section-title" style="margin-top:20px">Herd Composition</div>
+          <div class="card anim anim-d3">
+            <div id="herd-composition">
+              <div class="empty-state" style="padding:20px">
+                <div class="es-icon" style="font-size:24px">📊</div>
+                <p>Add animals to see composition</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ ALL ANIMALS ══════════════ -->
+    <div class="page" id="page-animals">
+      <div class="filter-bar anim">
+        <span class="filter-label">Filter:</span>
+        <input type="text" id="searchAnimals" placeholder="Search name, ID, breed…" oninput="renderAnimalTable()"/>
+        <select id="filterType" onchange="renderAnimalTable()">
+          <option value="">All Types</option>
+          <option value="cattle">Cattle</option>
+          <option value="buffalo">Buffalo</option>
+        </select>
+        <select id="filterPurpose" onchange="renderAnimalTable()">
+          <option value="">All Purposes</option>
+          <option value="Dairy">Dairy</option>
+          <option value="Beef">Beef</option>
+          <option value="Draft">Draft</option>
+          <option value="Meat">Meat</option>
+          <option value="Breeding">Breeding</option>
+        </select>
+        <select id="filterStatus" onchange="renderAnimalTable()">
+          <option value="">All Status</option>
+          <option value="Healthy">Healthy</option>
+          <option value="Sick">Sick</option>
+          <option value="Pregnant">Pregnant</option>
+          <option value="Lactating">Lactating</option>
+          <option value="Dry">Dry</option>
+        </select>
+        <button class="topbar-btn btn-outline btn-sm" onclick="exportCSV()">⬇ Export CSV</button>
+      </div>
+      <div class="table-wrap anim anim-d1">
+        <div class="table-head">
+          <h3>Animal Registry</h3>
+          <span id="animal-count-label" style="font-size:12px;color:var(--text3)">0 animals</span>
+        </div>
+        <div class="tbl-scroll">
+          <table>
+            <thead><tr>
+              <th>Tag ID</th><th>Name</th><th>Type</th><th>Breed</th>
+              <th>Gender</th><th>Age</th><th>Weight</th><th>Purpose</th><th>Status</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="animal-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ REGISTER (standalone page) ══════════════ -->
+    <div class="page" id="page-register">
+      <div style="max-width:700px">
+        <div class="card anim">
+          <div style="margin-bottom:22px">
+            <h2 style="font-family:'Lora',serif;font-size:22px;color:var(--brown-900);margin-bottom:4px">Register New Animal</h2>
+            <p style="font-size:13px;color:var(--text3)">Fill in the details to add an animal to the registry.</p>
+          </div>
+          <div id="reg-form-host"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ HEALTH RECORDS ══════════════ -->
+    <div class="page" id="page-health">
+      <div class="filter-bar anim">
+        <input type="text" id="healthSearch" placeholder="Search animal…" oninput="renderHealthPage()"/>
+        <select id="healthType" onchange="renderHealthPage()">
+          <option value="">All Types</option>
+          <option value="Vaccination">Vaccination</option>
+          <option value="Treatment">Treatment</option>
+          <option value="Examination">Examination</option>
+          <option value="Note">Note</option>
+        </select>
+        <button class="topbar-btn btn-primary btn-sm" onclick="openHealthDrawer()">＋ Add Health Record</button>
+      </div>
+      <div class="table-wrap anim anim-d1">
+        <div class="table-head"><h3>Health Records</h3></div>
+        <div class="tbl-scroll">
+          <table>
+            <thead><tr><th>Date</th><th>Animal</th><th>Type</th><th>Description</th><th>Vet / By</th><th>Next Due</th></tr></thead>
+            <tbody id="health-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ MILK LOG ══════════════ -->
+    <div class="page" id="page-milk">
+      <div class="filter-bar anim">
+        <select id="milkAnimalSelect" onchange="renderMilkPage()">
+          <option value="">All Animals</option>
+        </select>
+        <input type="month" id="milkMonth" onchange="renderMilkPage()"/>
+        <button class="topbar-btn btn-primary btn-sm" onclick="openMilkDrawer()">＋ Log Milk</button>
+      </div>
+      <div class="dash-grid anim anim-d1">
+        <div>
+          <div class="section-title">Daily Milk Production</div>
+          <div class="table-wrap">
+            <div class="table-head"><h3 id="milk-table-title">All Animals</h3></div>
+            <div id="milk-records-list" style="padding:12px 18px"></div>
+          </div>
+        </div>
+        <div>
+          <div class="section-title">Monthly Summary</div>
+          <div class="card">
+            <div id="milk-summary"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ BREED GUIDE ══════════════ -->
+    <div class="page" id="page-breeds">
+      <div class="filter-bar anim">
+        <input type="text" id="breedSearch" placeholder="Search breed…" oninput="renderBreedGuide()"/>
+        <select id="breedTypeFilter" onchange="renderBreedGuide()">
+          <option value="">All Types</option>
+          <option value="cattle">Cattle</option>
+          <option value="buffalo">Buffalo</option>
+        </select>
+        <select id="breedPurposeFilter" onchange="renderBreedGuide()">
+          <option value="">All Purposes</option>
+          <option value="Dairy">Dairy</option>
+          <option value="Beef">Beef</option>
+          <option value="Draft">Draft</option>
+          <option value="Meat">Meat</option>
+        </select>
+      </div>
+      <div id="breed-guide-grid" class="anim anim-d1" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px"></div>
+    </div>
+
+    <!-- ══════════════ REPORTS ══════════════ -->
+    <div class="page" id="page-reports">
+      <div class="dash-grid-3 anim">
+        <div class="card">
+          <div class="section-title" style="font-size:14px">Herd Summary</div>
+          <div id="rpt-herd"></div>
+        </div>
+        <div class="card">
+          <div class="section-title" style="font-size:14px">Purpose Breakdown</div>
+          <div id="rpt-purpose"></div>
+        </div>
+        <div class="card">
+          <div class="section-title" style="font-size:14px">Health Overview</div>
+          <div id="rpt-health"></div>
+        </div>
+      </div>
+      <div style="margin-top:20px">
+        <div class="section-title">Full Data Export</div>
+        <div class="card anim anim-d2">
+          <p style="font-size:13px;color:var(--text2);margin-bottom:14px">Download your complete livestock registry data for use in spreadsheets or other systems.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="topbar-btn btn-primary" onclick="exportCSV()">⬇ Export as CSV</button>
+            <button class="topbar-btn btn-outline" onclick="exportJSON()">⬇ Export as JSON</button>
+            <button class="topbar-btn btn-outline" onclick="importJSON()">⬆ Import JSON</button>
+          </div>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="handleImport(event)"/>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /app-wrap -->
+
+<!-- ══ MAIN DRAWER (Add/Edit Animal) ══ -->
+<div class="overlay" id="mainDrawer" onclick="closeDrawerOnBg(event,'mainDrawer')">
+  <div class="drawer">
+    <div class="drawer-header">
+      <div class="drawer-title" id="drawerTitle">Register Animal</div>
+      <button class="btn-icon" onclick="closeDrawer('mainDrawer')">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"><!-- injected --></div>
+    <div class="form-actions" id="drawerActions">
+      <button class="topbar-btn btn-primary" id="drawerSaveBtn" onclick="saveAnimal()">Save Animal</button>
+      <button class="topbar-btn btn-outline" onclick="closeDrawer('mainDrawer')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HEALTH DRAWER ══ -->
+<div class="overlay" id="healthDrawer" onclick="closeDrawerOnBg(event,'healthDrawer')">
+  <div class="drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">Add Health Record</div>
+      <button class="btn-icon" onclick="closeDrawer('healthDrawer')">✕</button>
+    </div>
+    <div class="drawer-body" id="healthDrawerBody"></div>
+    <div class="form-actions">
+      <button class="topbar-btn btn-primary" onclick="saveHealthRecord()">Save Record</button>
+      <button class="topbar-btn btn-outline" onclick="closeDrawer('healthDrawer')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MILK DRAWER ══ -->
+<div class="overlay" id="milkDrawer" onclick="closeDrawerOnBg(event,'milkDrawer')">
+  <div class="drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">Log Milk Production</div>
+      <button class="btn-icon" onclick="closeDrawer('milkDrawer')">✕</button>
+    </div>
+    <div class="drawer-body" id="milkDrawerBody"></div>
+    <div class="form-actions">
+      <button class="topbar-btn btn-primary" onclick="saveMilkRecord()">Save Log</button>
+      <button class="topbar-btn btn-outline" onclick="closeDrawer('milkDrawer')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ANIMAL DETAIL DRAWER ══ -->
+<div class="overlay" id="detailDrawer" onclick="closeDrawerOnBg(event,'detailDrawer')">
+  <div class="drawer" style="width:min(680px,100vw)">
+    <div class="drawer-header">
+      <div class="drawer-title" id="detailDrawerTitle">Animal Details</div>
+      <div style="display:flex;gap:6px">
+        <button class="topbar-btn btn-outline btn-sm" id="detailEditBtn">✏ Edit</button>
+        <button class="topbar-btn btn-danger btn-sm" id="detailDeleteBtn">🗑 Delete</button>
+        <button class="btn-icon" onclick="closeDrawer('detailDrawer')">✕</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="detailDrawerBody"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ JS ══════════════════════════════════════ -->
+<script>
+// ══════════ DATA ══════════
+const BREEDS_DB = {
+  cattle:[
+    {id:'holstein',name:'Holstein Friesian',origin:'Netherlands',purpose:['Dairy'],milk:'8,000–12,000 L/yr',color:'Black & White',horns:'Polled/Horned',temp:'Docile',notes:'World\'s top dairy breed.'},
+    {id:'jersey',name:'Jersey',origin:'Jersey Island, UK',purpose:['Dairy'],milk:'5,000–9,000 L/yr',color:'Fawn to Dark Brown',horns:'Polled',temp:'Gentle',notes:'Rich butterfat milk.'},
+    {id:'angus',name:'Aberdeen Angus',origin:'Scotland',purpose:['Beef'],milk:'Low',color:'Black or Red',horns:'Polled',temp:'Calm',notes:'Superior beef marbling.'},
+    {id:'hereford',name:'Hereford',origin:'England',purpose:['Beef'],milk:'Low–Med',color:'Red/White Face',horns:'Polled/Horned',temp:'Very Docile',notes:'Hardy, iconic beef breed.'},
+    {id:'gir',name:'Gir',origin:'Gujarat, India',purpose:['Dairy','Draft'],milk:'3,000–6,000 L/yr',color:'Spotted Red/White',horns:'Curved Backward',temp:'Docile',notes:'A2 milk, heat tolerant.'},
+    {id:'sahiwal',name:'Sahiwal',origin:'Punjab, India/Pakistan',purpose:['Dairy'],milk:'4,000–8,000 L/yr',color:'Reddish-Brown',horns:'Short & Thick',temp:'Very Gentle',notes:'Best Zebu dairy breed.'},
+    {id:'simmental',name:'Simmental',origin:'Switzerland',purpose:['Beef','Dairy'],milk:'6,000–8,000 L/yr',color:'Yellow-Red & White',horns:'Polled/Horned',temp:'Docile',notes:'Dual-purpose, large frame.'},
+    {id:'brahman',name:'Brahman',origin:'USA (from Indian stock)',purpose:['Beef'],milk:'Low–Med',color:'Gray or Red',horns:'Medium',temp:'Alert',notes:'Tropical crossbreeding keystone.'},
+    {id:'red-sindhi',name:'Red Sindhi',origin:'Sindh, Pakistan',purpose:['Dairy'],milk:'2,500–4,500 L/yr',color:'Red',horns:'Short',temp:'Gentle',notes:'Hardy zebu, heat adaptable.'},
+    {id:'tharparkar',name:'Tharparkar',origin:'Rajasthan, India',purpose:['Dairy','Draft'],milk:'2,000–4,000 L/yr',color:'White to Grey',horns:'Medium',temp:'Docile',notes:'Desert-adapted dual breed.'},
+    {id:'crossbred',name:'Crossbred (HF × Zebu)',origin:'India',purpose:['Dairy'],milk:'4,000–7,000 L/yr',color:'Variable',horns:'Variable',temp:'Variable',notes:'Common farm breed.'},
+    {id:'other-cattle',name:'Other / Mixed',origin:'Various',purpose:['Dairy','Beef','Draft'],milk:'Variable',color:'Variable',horns:'Variable',temp:'Variable',notes:''},
+  ],
+  buffalo:[
+    {id:'murrah',name:'Murrah',origin:'Haryana, India',purpose:['Dairy'],milk:'8–15 L/day',color:'Jet Black',horns:'Tightly Curved',temp:'Docile',notes:'World\'s finest dairy buffalo.'},
+    {id:'nili-ravi',name:'Nili-Ravi',origin:'Punjab, Pakistan',purpose:['Dairy'],milk:'10–18 L/day',color:'Black/White Markings',horns:'Tightly Curled',temp:'Gentle',notes:'Pakistan\'s top dairy buffalo.'},
+    {id:'surti',name:'Surti',origin:'Gujarat, India',purpose:['Dairy'],milk:'6–10 L/day',color:'Black or Brown',horns:'Sickle-shaped',temp:'Very Docile',notes:'Coastal Gujarat breed.'},
+    {id:'jaffarabadi',name:'Jaffarabadi',origin:'Gujarat, India',purpose:['Dairy','Meat'],milk:'8–12 L/day',color:'Black',horns:'Massive Drooping',temp:'Calm',notes:'Heaviest Indian buffalo.'},
+    {id:'swamp',name:'Swamp Buffalo',origin:'Southeast Asia',purpose:['Draft','Meat'],milk:'2–4 L/day',color:'Gray-Blue to Black',horns:'Crescentic',temp:'Docile',notes:'Rice paddy work.'},
+    {id:'mediterr',name:'Mediterranean',origin:'Italy/Bulgaria',purpose:['Dairy'],milk:'8–12 L/day',color:'Dark Gray to Black',horns:'Half-moon',temp:'Calm',notes:'Source of mozzarella.'},
+    {id:'bhadawari',name:'Bhadawari',origin:'UP & MP, India',purpose:['Dairy'],milk:'5–8 L/day',color:'Copper Brown',horns:'Short',temp:'Docile',notes:'High fat milk (13%).'},
+    {id:'nagpuri',name:'Nagpuri',origin:'Vidarbha, India',purpose:['Draft','Dairy'],milk:'4–7 L/day',color:'Black',horns:'Long Flat',temp:'Calm',notes:'Good draft animal.'},
+    {id:'pandharpuri',name:'Pandharpuri',origin:'Maharashtra, India',purpose:['Dairy'],milk:'6–10 L/day',color:'Black',horns:'Long Sword-like',temp:'Docile',notes:'Long distinctive horns.'},
+    {id:'other-buffalo',name:'Other / Mixed',origin:'Various',purpose:['Dairy','Draft','Meat'],milk:'Variable',color:'Variable',horns:'Variable',temp:'Variable',notes:''},
+  ]
+};
+
+let animals = JSON.parse(localStorage.getItem('bovineAnimals')||'[]');
+let healthRecords = JSON.parse(localStorage.getItem('bovineHealth')||'[]');
+let milkRecords = JSON.parse(localStorage.getItem('bovineMilk')||'[]');
+let editingId = null;
+
+function save(){
+  localStorage.setItem('bovineAnimals',JSON.stringify(animals));
+  localStorage.setItem('bovineHealth',JSON.stringify(healthRecords));
+  localStorage.setItem('bovineMilk',JSON.stringify(milkRecords));
+  updateNavBadge();
+}
+
+function uid(){return 'A'+Date.now().toString(36).toUpperCase()}
+
+// ══════════ NAV ══════════
+function navTo(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    if(n.textContent.toLowerCase().includes(page.substring(0,4))) n.classList.add('active');
+  });
+  const titles={dashboard:'Dashboard',animals:'All Animals',register:'Register Animal',
+    health:'Health Records',milk:'Milk Log',breeds:'Breed Guide',reports:'Reports'};
+  document.getElementById('pageTitle').textContent=titles[page]||page;
+  document.getElementById('pageBreadcrumb').textContent=page==='dashboard'?'Overview':titles[page]||'';
+  // refresh
+  if(page==='dashboard') renderDashboard();
+  if(page==='animals') renderAnimalTable();
+  if(page==='register') renderRegisterPage();
+  if(page==='health'){renderHealthPage();populateHealthAnimalDropdown()}
+  if(page==='milk'){renderMilkPage();populateMilkDropdowns()}
+  if(page==='breeds') renderBreedGuide();
+  if(page==='reports') renderReports();
+  closeSidebar();
+}
+
+function updateNavBadge(){
+  document.getElementById('navCount').textContent=animals.length;
+}
+
+// ══════════ DASHBOARD ══════════
+function renderDashboard(){
+  const cattle=animals.filter(a=>a.type==='cattle');
+  const buffalo=animals.filter(a=>a.type==='buffalo');
+  const healthy=animals.filter(a=>a.status==='Healthy');
+  const alert=animals.filter(a=>['Sick','Pregnant'].includes(a.status));
+  document.getElementById('ds-cattle').textContent=cattle.length;
+  document.getElementById('ds-buffalo').textContent=buffalo.length;
+  document.getElementById('ds-healthy').textContent=healthy.length;
+  document.getElementById('ds-alert').textContent=alert.length;
+
+  // Recent animals
+  const recent=[...animals].reverse().slice(0,5);
+  const tbody=document.getElementById('dash-recent-tbody');
+  if(!recent.length){tbody.innerHTML='<tr><td colspan="5"><div class="empty-state"><div class="es-icon">🐄</div><p>No animals yet. Register your first animal.</p></div></td></tr>';return;}
+  tbody.innerHTML=recent.map(a=>`
+    <tr onclick="openDetail('${a.id}')">
+      <td><span class="td-id">${a.tagId||a.id}</span></td>
+      <td class="td-name">${a.name}</td>
+      <td><span class="badge badge-${a.type}">${a.type==='cattle'?'🐄':'🦬'} ${cap(a.type)}</span></td>
+      <td>${a.breed}</td>
+      <td><span class="badge badge-${a.status?.toLowerCase()}">${a.status||'Healthy'}</span></td>
+    </tr>`).join('');
+
+  // Alerts
+  const alertsEl=document.getElementById('dash-alerts');
+  let alertsHtml='';
+  const sick=animals.filter(a=>a.status==='Sick');
+  const preg=animals.filter(a=>a.status==='Pregnant');
+  if(sick.length) alertsHtml+=`<div class="alert alert-danger"><div class="alert-icon">🩺</div><div class="alert-content"><h5>${sick.length} Sick Animal${sick.length>1?'s':''}</h5><p>${sick.map(a=>a.name).join(', ')} needs attention.</p></div></div>`;
+  if(preg.length) alertsHtml+=`<div class="alert alert-warn"><div class="alert-icon">🤰</div><div class="alert-content"><h5>${preg.length} Pregnant</h5><p>${preg.map(a=>a.name).join(', ')} — check vaccination schedule.</p></div></div>`;
+  // upcoming vaccinations
+  const now=Date.now();
+  const upcoming=healthRecords.filter(h=>h.nextDue&&new Date(h.nextDue).getTime()-now<7*86400000&&new Date(h.nextDue).getTime()>now);
+  if(upcoming.length) alertsHtml+=`<div class="alert alert-warn"><div class="alert-icon">💉</div><div class="alert-content"><h5>Vaccinations Due Soon</h5><p>${upcoming.length} record${upcoming.length>1?'s':''} due within 7 days.</p></div></div>`;
+  if(!alertsHtml) alertsHtml=`<div class="alert alert-success"><div class="alert-icon">✅</div><div class="alert-content"><h5>All Clear</h5><p>No urgent alerts at this time.</p></div></div>`;
+  alertsEl.innerHTML=alertsHtml;
+
+  // Herd composition
+  const compEl=document.getElementById('herd-composition');
+  if(!animals.length){compEl.innerHTML='<div class="empty-state" style="padding:20px"><div class="es-icon" style="font-size:24px">📊</div><p>Add animals to see composition</p></div>';return;}
+  const purposes={};
+  animals.forEach(a=>{(a.purpose||[]).forEach(p=>{purposes[p]=(purposes[p]||0)+1})});
+  compEl.innerHTML=Object.entries(purposes).map(([p,c])=>`
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <div style="width:70px;font-size:12px;color:var(--text3)">${p}</div>
+      <div style="flex:1;background:var(--paper);border-radius:4px;height:8px;overflow:hidden">
+        <div style="width:${Math.round(c/animals.length*100)}%;height:100%;background:var(--brown-400);border-radius:4px"></div>
+      </div>
+      <div style="font-size:12px;font-weight:600;color:var(--brown-700);min-width:20px">${c}</div>
+    </div>`).join('');
+}
+
+// ══════════ ANIMAL TABLE ══════════
+function renderAnimalTable(){
+  const q=(document.getElementById('searchAnimals')?.value||'').toLowerCase();
+  const typeF=document.getElementById('filterType')?.value||'';
+  const purpF=document.getElementById('filterPurpose')?.value||'';
+  const statF=document.getElementById('filterStatus')?.value||'';
+  let filtered=animals.filter(a=>{
+    if(typeF&&a.type!==typeF) return false;
+    if(purpF&&!(a.purpose||[]).includes(purpF)) return false;
+    if(statF&&a.status!==statF) return false;
+    if(q){
+      const hay=[a.name,a.tagId,a.breed,a.origin,a.type,a.status].join(' ').toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  document.getElementById('animal-count-label').textContent=`${filtered.length} animal${filtered.length!==1?'s':''}`;
+  const tbody=document.getElementById('animal-tbody');
+  if(!filtered.length){tbody.innerHTML='<tr><td colspan="10"><div class="empty-state"><div class="es-icon">🔍</div><h4>No animals found</h4><p>Try adjusting your filters</p></div></td></tr>';return;}
+  tbody.innerHTML=filtered.map(a=>{
+    const age=calcAge(a.dob);
+    return`<tr onclick="openDetail('${a.id}')">
+      <td><span class="td-id">${a.tagId||a.id}</span></td>
+      <td class="td-name">${a.name}</td>
+      <td><span class="badge badge-${a.type}">${a.type==='cattle'?'🐄':'🦬'} ${cap(a.type)}</span></td>
+      <td>${a.breed}</td>
+      <td>${a.gender||'—'}</td>
+      <td>${age}</td>
+      <td>${a.weight?a.weight+' kg':'—'}</td>
+      <td>${(a.purpose||[]).map(p=>`<span class="badge badge-${p.toLowerCase()}">${p}</span>`).join(' ')}</td>
+      <td><span class="badge badge-${(a.status||'Healthy').toLowerCase()}">${a.status||'Healthy'}</span></td>
+      <td onclick="event.stopPropagation()">
+        <button class="btn-icon" title="Edit" onclick="openDrawer('edit','${a.id}')">✏️</button>
+        <button class="btn-icon" title="Delete" onclick="deleteAnimal('${a.id}')">🗑️</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function calcAge(dob){
+  if(!dob) return '—';
+  const ms=Date.now()-new Date(dob).getTime();
+  const days=Math.floor(ms/86400000);
+  if(days<30) return days+'d';
+  if(days<365) return Math.floor(days/30)+'mo';
+  return (days/365).toFixed(1)+'yr';
+}
+
+// ══════════ ANIMAL FORM ══════════
+function animalFormHTML(a){
+  const isBuff=a&&a.type==='buffalo';
+  const breedList=(isBuff?BREEDS_DB.buffalo:BREEDS_DB.cattle).map(b=>`<option value="${b.name}" ${a&&a.breed===b.name?'selected':''}>${b.name}</option>`).join('');
+  return `
+  <form id="animalForm" onsubmit="return false">
+    <div class="form-section">
+      <div class="form-section-title">Identity</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Tag / Ear ID <span class="req">*</span></label>
+          <input class="form-input" id="f-tagId" placeholder="e.g. TG-2024-001" value="${a?.tagId||''}" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Animal Name <span class="req">*</span></label>
+          <input class="form-input" id="f-name" placeholder="e.g. Lakshmi" value="${a?.name||''}" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Animal Type <span class="req">*</span></label>
+          <select class="form-select" id="f-type" onchange="updateBreedDropdown()" required>
+            <option value="">Select type…</option>
+            <option value="cattle" ${a?.type==='cattle'?'selected':''}>🐄 Cattle</option>
+            <option value="buffalo" ${a?.type==='buffalo'?'selected':''}>🦬 Buffalo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Breed <span class="req">*</span></label>
+          <select class="form-select" id="f-breed" required>
+            <option value="">Select type first…</option>
+            ${a?breedList:''}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Gender <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="gender" value="Female" ${(!a||a.gender==='Female')?'checked':''}/> ♀ Female</label>
+            <label class="radio-opt"><input type="radio" name="gender" value="Male" ${a?.gender==='Male'?'checked':''}/> ♂ Male</label>
+            <label class="radio-opt"><input type="radio" name="gender" value="Calf" ${a?.gender==='Calf'?'checked':''}/> 🐮 Calf</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date of Birth</label>
+          <input class="form-input" type="date" id="f-dob" value="${a?.dob||''}" max="${new Date().toISOString().split('T')[0]}"/>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">Physical Details</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Weight (kg)</label>
+          <input class="form-input" type="number" id="f-weight" placeholder="e.g. 420" value="${a?.weight||''}" min="1" max="2000"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Coat Color</label>
+          <input class="form-input" id="f-color" placeholder="e.g. Black & White" value="${a?.coatColor||''}"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Horn Status</label>
+          <select class="form-select" id="f-horns">
+            <option value="">Select…</option>
+            ${['Polled (Hornless)','Short Horns','Medium Horns','Long Horns','Dehorned'].map(h=>`<option ${a?.horns===h?'selected':''}>${h}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Body Condition Score (1–5)</label>
+          <input class="form-input" type="number" id="f-bcs" placeholder="1–5" value="${a?.bcs||''}" min="1" max="5" step="0.5"/>
+          <span class="form-hint">1=Emaciated, 3=Ideal, 5=Obese</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">Production & Status</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Primary Purpose</label>
+          <div class="radio-group" id="f-purpose-group">
+            ${['Dairy','Beef','Draft','Meat','Breeding'].map(p=>`
+              <label class="radio-opt">
+                <input type="checkbox" name="purpose" value="${p}" ${(a?.purpose||[]).includes(p)?'checked':''}/>
+                ${p}
+              </label>`).join('')}
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Current Status</label>
+          <select class="form-select" id="f-status">
+            ${['Healthy','Sick','Pregnant','Lactating','Dry','Weaning','For Sale'].map(s=>`<option ${a?.status===s?'selected':''}>${s}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Lactation Number</label>
+          <input class="form-input" type="number" id="f-lact" placeholder="0 = not yet calved" value="${a?.lactation||0}" min="0"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Calving Date</label>
+          <input class="form-input" type="date" id="f-calving" value="${a?.lastCalving||''}"/>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">Origin & Ownership</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Source / Purchased From</label>
+          <input class="form-input" id="f-source" placeholder="e.g. Ravi Kumar Farm" value="${a?.source||''}"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Purchase Date</label>
+          <input class="form-input" type="date" id="f-purchaseDate" value="${a?.purchaseDate||''}"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Purchase Price (₹)</label>
+          <input class="form-input" type="number" id="f-price" placeholder="e.g. 45000" value="${a?.price||''}"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sire (Father) ID / Name</label>
+          <input class="form-input" id="f-sire" placeholder="Optional" value="${a?.sire||''}"/>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">Notes</div>
+      <div class="form-grid full">
+        <div class="form-group">
+          <label class="form-label">Additional Notes</label>
+          <textarea class="form-textarea" id="f-notes" placeholder="Any special notes, distinguishing marks, medical history summary…">${a?.notes||''}</textarea>
+        </div>
+      </div>
+    </div>
+  </form>`;
+}
+
+function updateBreedDropdown(){
+  const type=document.getElementById('f-type').value;
+  const sel=document.getElementById('f-breed');
+  if(!type){sel.innerHTML='<option value="">Select type first…</option>';return;}
+  const list=BREEDS_DB[type]||[];
+  sel.innerHTML='<option value="">Select breed…</option>'+list.map(b=>`<option value="${b.name}">${b.name}</option>`).join('');
+}
+
+function getFormData(){
+  const purposes=[...document.querySelectorAll('#animalForm input[name="purpose"]:checked')].map(i=>i.value);
+  const gender=document.querySelector('#animalForm input[name="gender"]:checked')?.value||'Female';
+  return {
+    tagId:v('f-tagId'),name:v('f-name'),type:v('f-type'),breed:v('f-breed'),
+    gender,dob:v('f-dob'),weight:v('f-weight'),coatColor:v('f-color'),
+    horns:v('f-horns'),bcs:v('f-bcs'),purpose:purposes,status:v('f-status'),
+    lactation:v('f-lact'),lastCalving:v('f-calving'),source:v('f-source'),
+    purchaseDate:v('f-purchaseDate'),price:v('f-price'),sire:v('f-sire'),notes:v('f-notes'),
+  };
+}
+
+function v(id){return document.getElementById(id)?.value||''}
+
+function saveAnimal(){
+  const d=getFormData();
+  if(!d.tagId||!d.name||!d.type||!d.breed){
+    alert('Please fill in Tag ID, Name, Type and Breed.');return;
+  }
+  if(editingId){
+    const idx=animals.findIndex(a=>a.id===editingId);
+    if(idx>-1) animals[idx]={...animals[idx],...d};
+  } else {
+    animals.push({id:uid(),registeredAt:new Date().toISOString(),...d});
+  }
+  save();
+  closeDrawer('mainDrawer');
+  renderAnimalTable();
+  renderDashboard();
+  editingId=null;
+}
+
+function deleteAnimal(id){
+  if(!confirm('Delete this animal? This cannot be undone.')) return;
+  animals=animals.filter(a=>a.id!==id);
+  healthRecords=healthRecords.filter(h=>h.animalId!==id);
+  milkRecords=milkRecords.filter(m=>m.animalId!==id);
+  save();
+  closeDrawer('detailDrawer');
+  renderAnimalTable();
+  renderDashboard();
+}
+
+// ══════════ DRAWERS ══════════
+function openDrawer(mode,id){
+  editingId=id||null;
+  const a=id?animals.find(x=>x.id===id):null;
+  document.getElementById('drawerTitle').textContent=mode==='edit'?'Edit Animal':'Register New Animal';
+  document.getElementById('drawerBody').innerHTML=animalFormHTML(a);
+  document.getElementById('mainDrawer').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function openDetail(id){
+  const a=animals.find(x=>x.id===id);
+  if(!a) return;
+  document.getElementById('detailDrawerTitle').textContent=a.name;
+  document.getElementById('detailEditBtn').onclick=()=>{closeDrawer('detailDrawer');openDrawer('edit',id)};
+  document.getElementById('detailDeleteBtn').onclick=()=>deleteAnimal(id);
+  const aHealth=healthRecords.filter(h=>h.animalId===id).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const aMilk=milkRecords.filter(m=>m.animalId===id).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,7);
+  const heroClass=a.type==='buffalo'?'buffalo-hero':'';
+  document.getElementById('detailDrawerBody').innerHTML=`
+    <div class="detail-hero ${heroClass}">
+      <h2>${a.name}</h2>
+      <p>${a.tagId||a.id} · ${a.breed} · ${a.gender||''}</p>
+      <div class="hero-badges">
+        <span class="hero-badge">${a.type==='cattle'?'🐄':'🦬'} ${cap(a.type)}</span>
+        <span class="hero-badge">${a.status||'Healthy'}</span>
+        ${(a.purpose||[]).map(p=>`<span class="hero-badge">🎯 ${p}</span>`).join('')}
+        ${a.weight?`<span class="hero-badge">⚖️ ${a.weight} kg</span>`:''}
+      </div>
+    </div>
+    <div class="specs-grid">
+      ${spec('Tag ID',a.tagId||a.id)}
+      ${spec('Age',calcAge(a.dob))}
+      ${spec('DOB',a.dob||'—')}
+      ${spec('Weight',a.weight?a.weight+' kg':'—')}
+      ${spec('Color',a.coatColor||'—')}
+      ${spec('Horns',a.horns||'—')}
+      ${spec('BCS',a.bcs||'—')}
+      ${spec('Lactation #',a.lactation||'0')}
+      ${spec('Last Calving',a.lastCalving||'—')}
+      ${spec('Source',a.source||'—')}
+      ${spec('Purchased',a.purchaseDate||'—')}
+      ${spec('Price',a.price?'₹'+Number(a.price).toLocaleString():'—')}
+    </div>
+    ${a.notes?`<div class="card" style="margin-bottom:16px"><div class="form-section-title">Notes</div><p style="font-size:13.5px;color:var(--text2);line-height:1.7">${a.notes}</p></div>`:''}
+    ${aMilk.length?`
+    <div class="section-title">Recent Milk Production</div>
+    <div class="card" style="margin-bottom:16px">
+      ${aMilk.map(m=>`<div class="milk-entry">
+        <div class="milk-date">${m.date}</div>
+        <div class="milk-bar-wrap"><div class="milk-bar" style="width:${Math.min(100,m.liters/20*100)}%"></div></div>
+        <div class="milk-val">${m.liters} L</div>
+      </div>`).join('')}
+    </div>`:''}
+    <div class="section-title">Health Records</div>
+    <div class="health-log">
+      <div class="health-log-head"><h4>Timeline</h4><button class="topbar-btn btn-outline btn-sm" onclick="openHealthDrawer('${id}')">＋ Add</button></div>
+      ${aHealth.length?aHealth.map(h=>`
+        <div class="log-item">
+          <div class="log-dot ${h.type==='Vaccination'?'vacc':h.type==='Treatment'?'treat':h.type==='Examination'?'exam':'note'}"></div>
+          <div class="log-content">
+            <div class="log-type">${h.type}</div>
+            <div class="log-desc">${h.description}</div>
+            <div class="log-meta">${h.date}${h.vet?' · '+h.vet:''}${h.nextDue?' · Next: '+h.nextDue:''}</div>
+          </div>
+        </div>`).join(''):`<div class="empty-state"><div class="es-icon">🩺</div><p>No health records yet</p></div>`}
+    </div>`;
+  document.getElementById('detailDrawer').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function spec(label,val){
+  return`<div class="spec-card"><div class="sp-label">${label}</div><div class="sp-val">${val}</div></div>`;
+}
+
+function closeDrawer(id){
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function closeDrawerOnBg(e,id){
+  if(e.target===document.getElementById(id)) closeDrawer(id);
+}
+
+// ══════════ HEALTH ══════════
+function populateHealthAnimalDropdown(){
+  const sel=document.getElementById('h-animal');
+  if(!sel) return;
+  sel.innerHTML='<option value="">Select animal…</option>'+animals.map(a=>`<option value="${a.id}">${a.name} (${a.tagId||a.id})</option>`).join('');
+}
+
+function openHealthDrawer(preAnimalId){
+  document.getElementById('healthDrawerBody').innerHTML=`
+    <div class="form-section">
+      <div class="form-section-title">Record Details</div>
+      <div class="form-grid">
+        <div class="form-group span2">
+          <label class="form-label">Animal <span class="req">*</span></label>
+          <select class="form-select" id="h-animal">
+            <option value="">Select animal…</option>
+            ${animals.map(a=>`<option value="${a.id}" ${preAnimalId===a.id?'selected':''}>${a.name} (${a.tagId||a.id})</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date <span class="req">*</span></label>
+          <input class="form-input" type="date" id="h-date" value="${new Date().toISOString().split('T')[0]}"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Record Type <span class="req">*</span></label>
+          <select class="form-select" id="h-type">
+            <option>Vaccination</option><option>Treatment</option>
+            <option>Examination</option><option>Deworming</option>
+            <option>Pregnancy Check</option><option>Note</option>
+          </select>
+        </div>
+        <div class="form-group span2">
+          <label class="form-label">Description <span class="req">*</span></label>
+          <textarea class="form-textarea" id="h-desc" placeholder="e.g. FMD Vaccination – Type O booster dose administered"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Veterinarian / Done By</label>
+          <input class="form-input" id="h-vet" placeholder="Dr. Sharma"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Medication / Vaccine</label>
+          <input class="form-input" id="h-med" placeholder="e.g. Raksha Ovac"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Dosage</label>
+          <input class="form-input" id="h-dose" placeholder="e.g. 2 ml IM"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Next Due Date</label>
+          <input class="form-input" type="date" id="h-next"/>
+        </div>
+        <div class="form-group span2">
+          <label class="form-label">Notes</label>
+          <textarea class="form-textarea" id="h-notes" style="min-height:60px" placeholder="Additional observations…"></textarea>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('healthDrawer').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function saveHealthRecord(){
+  const animalId=v('h-animal');
+  const desc=v('h-desc');
+  if(!animalId||!desc){alert('Please select an animal and add a description.');return;}
+  healthRecords.push({
+    id:'H'+Date.now().toString(36),
+    animalId,date:v('h-date'),type:v('h-type'),
+    description:desc,vet:v('h-vet'),medication:v('h-med'),
+    dosage:v('h-dose'),nextDue:v('h-next'),notes:v('h-notes'),
+  });
+  save();closeDrawer('healthDrawer');renderHealthPage();
+}
+
+function renderHealthPage(){
+  const q=(document.getElementById('healthSearch')?.value||'').toLowerCase();
+  const typeF=document.getElementById('healthType')?.value||'';
+  let filtered=healthRecords.filter(h=>{
+    if(typeF&&h.type!==typeF) return false;
+    const a=animals.find(x=>x.id===h.animalId);
+    const hay=[h.description,h.type,h.vet,a?.name,a?.tagId,h.medication].join(' ').toLowerCase();
+    return !q||hay.includes(q);
+  });
+  filtered.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const tbody=document.getElementById('health-tbody');
+  if(!tbody) return;
+  if(!filtered.length){tbody.innerHTML='<tr><td colspan="6"><div class="empty-state"><div class="es-icon">🩺</div><h4>No health records</h4><p>Add records using the button above</p></div></td></tr>';return;}
+  tbody.innerHTML=filtered.map(h=>{
+    const a=animals.find(x=>x.id===h.animalId);
+    return`<tr onclick="openDetail('${h.animalId}')">
+      <td>${h.date}</td>
+      <td class="td-name">${a?.name||'Unknown'} <span class="td-id">${a?.tagId||''}</span></td>
+      <td><span class="badge badge-${h.type==='Vaccination'?'healthy':h.type==='Treatment'?'sick':'dry'}">${h.type}</span></td>
+      <td style="max-width:200px">${h.description}${h.medication?` <span style="color:var(--text3);font-size:11px">· ${h.medication}</span>`:''}</td>
+      <td>${h.vet||'—'}</td>
+      <td style="color:${h.nextDue&&new Date(h.nextDue)<new Date()?'var(--red-600)':'inherit'}">${h.nextDue||'—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ══════════ MILK LOG ══════════
+function populateMilkDropdowns(){
+  const sel=document.getElementById('milkAnimalSelect');
+  if(!sel) return;
+  const dairy=animals.filter(a=>(a.purpose||[]).includes('Dairy')||(a.type==='buffalo'));
+  sel.innerHTML='<option value="">All Animals</option>'+dairy.map(a=>`<option value="${a.id}">${a.name} (${a.tagId||a.id})</option>`).join('');
+  if(!document.getElementById('milkMonth').value){
+    document.getElementById('milkMonth').value=new Date().toISOString().slice(0,7);
+  }
+}
+
+function openMilkDrawer(){
+  const dairy=animals.filter(a=>(a.purpose||[]).includes('Dairy')||a.type==='buffalo');
+  document.getElementById('milkDrawerBody').innerHTML=`
+    <div class="form-section">
+      <div class="form-section-title">Milk Entry</div>
+      <div class="form-grid">
+        <div class="form-group span2">
+          <label class="form-label">Animal <span class="req">*</span></label>
+          <select class="form-select" id="m-animal">
+            <option value="">Select animal…</option>
+            ${dairy.map(a=>`<option value="${a.id}">${a.name} (${a.tagId||a.id})</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date <span class="req">*</span></label>
+          <input class="form-input" type="date" id="m-date" value="${new Date().toISOString().split('T')[0]}"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Session</label>
+          <select class="form-select" id="m-session">
+            <option>Morning</option><option>Evening</option><option>Both (Total)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Milk Yield (Litres) <span class="req">*</span></label>
+          <input class="form-input" type="number" id="m-liters" placeholder="e.g. 8.5" step="0.1" min="0"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Fat % (optional)</label>
+          <input class="form-input" type="number" id="m-fat" placeholder="e.g. 4.5" step="0.1" min="0" max="20"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">SNF % (optional)</label>
+          <input class="form-input" type="number" id="m-snf" placeholder="e.g. 8.2" step="0.1"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <input class="form-input" id="m-notes" placeholder="e.g. Slightly reduced due to heat"/>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('milkDrawer').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function saveMilkRecord(){
+  const animalId=v('m-animal');
+  const liters=parseFloat(v('m-liters'));
+  if(!animalId||isNaN(liters)){alert('Please select an animal and enter milk yield.');return;}
+  milkRecords.push({
+    id:'M'+Date.now().toString(36),animalId,
+    date:v('m-date'),session:v('m-session'),liters,
+    fat:v('m-fat')||null,snf:v('m-snf')||null,notes:v('m-notes'),
+  });
+  save();closeDrawer('milkDrawer');renderMilkPage();
+}
+
+function renderMilkPage(){
+  const animalF=document.getElementById('milkAnimalSelect')?.value||'';
+  const month=document.getElementById('milkMonth')?.value||new Date().toISOString().slice(0,7);
+  let filtered=milkRecords.filter(m=>{
+    if(animalF&&m.animalId!==animalF) return false;
+    if(month&&!m.date.startsWith(month)) return false;
+    return true;
+  });
+  filtered.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const listEl=document.getElementById('milk-records-list');
+  const sumEl=document.getElementById('milk-summary');
+  if(!listEl) return;
+
+  if(!filtered.length){
+    listEl.innerHTML='<div class="empty-state"><div class="es-icon">🥛</div><h4>No milk records</h4><p>Log milk production using the button above</p></div>';
+    sumEl.innerHTML='<div class="empty-state" style="padding:16px"><p>No data</p></div>';
+    return;
+  }
+  const maxL=Math.max(...filtered.map(m=>m.liters));
+  listEl.innerHTML=filtered.map(m=>{
+    const a=animals.find(x=>x.id===m.animalId);
+    return`<div class="milk-entry">
+      <div class="milk-date" style="min-width:110px">${m.date}<br><span style="font-size:10px;color:var(--text3)">${a?.name||'?'}</span></div>
+      <div class="milk-bar-wrap"><div class="milk-bar" style="width:${Math.round(m.liters/maxL*100)}%"></div></div>
+      <div class="milk-val">${m.liters} L${m.fat?`<br><span style="font-size:10px;color:var(--text3)">${m.fat}% fat</span>`:''}</div>
+    </div>`;
+  }).join('');
+
+  const total=filtered.reduce((s,m)=>s+m.liters,0);
+  const avg=(total/filtered.length).toFixed(1);
+  // per-animal summary
+  const byAnimal={};
+  filtered.forEach(m=>{
+    if(!byAnimal[m.animalId]) byAnimal[m.animalId]={total:0,count:0};
+    byAnimal[m.animalId].total+=m.liters;
+    byAnimal[m.animalId].count++;
+  });
+  sumEl.innerHTML=`
+    <div style="margin-bottom:16px">
+      <div class="form-section-title">Month: ${month}</div>
+      <div class="specs-grid" style="grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+        <div class="spec-card"><div class="sp-label">Total</div><div class="sp-val">${total.toFixed(1)} L</div></div>
+        <div class="spec-card"><div class="sp-label">Daily Avg</div><div class="sp-val">${avg} L</div></div>
+      </div>
+    </div>
+    <div class="form-section-title">Per Animal</div>
+    ${Object.entries(byAnimal).map(([id,d])=>{
+      const an=animals.find(a=>a.id===id);
+      return`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px">
+        <span style="color:var(--text2);font-weight:500">${an?.name||'Unknown'}</span>
+        <span style="color:var(--teal-700);font-weight:700">${d.total.toFixed(1)} L</span>
+      </div>`;
+    }).join('')}`;
+}
+
+// ══════════ BREED GUIDE ══════════
+function renderBreedGuide(){
+  const q=(document.getElementById('breedSearch')?.value||'').toLowerCase();
+  const tF=document.getElementById('breedTypeFilter')?.value||'';
+  const pF=document.getElementById('breedPurposeFilter')?.value||'';
+  const grid=document.getElementById('breed-guide-grid');
+  let cards=[];
+  Object.entries(BREEDS_DB).forEach(([type,breeds])=>{
+    if(tF&&type!==tF) return;
+    breeds.forEach(b=>{
+      if(pF&&!b.purpose.includes(pF)) return;
+      const hay=[b.name,b.origin,b.notes,...b.purpose].join(' ').toLowerCase();
+      if(q&&!hay.includes(q)) return;
+      cards.push({...b,type});
+    });
+  });
+  if(!cards.length){grid.innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="es-icon">🔍</div><h4>No breeds found</h4><p>Try adjusting filters</p></div>';return;}
+  grid.innerHTML=cards.map(b=>`
+    <div class="card" style="cursor:pointer;transition:transform 0.2s,box-shadow 0.2s" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px">
+        <div>
+          <div style="font-family:'Lora',serif;font-size:17px;font-weight:700;color:var(--brown-900)">${b.name}</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:2px">📍 ${b.origin}</div>
+        </div>
+        <span class="badge badge-${b.type}">${b.type==='cattle'?'🐄':'🦬'}</span>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px">
+        ${b.purpose.map(p=>`<span class="badge badge-${p.toLowerCase()}">${p}</span>`).join('')}
+      </div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:14px">${b.notes}</div>
+      <div style="border-top:1px solid var(--border);padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        ${smallSpec('🥛 Milk',b.milk)}
+        ${smallSpec('🎨 Color',b.color)}
+        ${smallSpec('🌡 Temp',b.temp)}
+        ${smallSpec('🤕 Horns',b.horns)}
+      </div>
+      <button class="topbar-btn btn-primary" style="width:100%;margin-top:14px;justify-content:center" onclick="openDrawer('add');setTimeout(()=>{const t=document.getElementById('f-type');t.value='${b.type}';updateBreedDropdown();setTimeout(()=>{document.getElementById('f-breed').value='${b.name}'},100)},200)">
+        ＋ Register This Breed
+      </button>
+    </div>`).join('');
+}
+
+function smallSpec(label,val){
+  return`<div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text3)">${label}</div><div style="font-size:12px;font-weight:500;color:var(--text2)">${val}</div></div>`;
+}
+
+// ══════════ REPORTS ══════════
+function renderReports(){
+  const herdEl=document.getElementById('rpt-herd');
+  const purpEl=document.getElementById('rpt-purpose');
+  const healthEl=document.getElementById('rpt-health');
+  const cattle=animals.filter(a=>a.type==='cattle').length;
+  const buffalo=animals.filter(a=>a.type==='buffalo').length;
+  herdEl.innerHTML=`
+    <div style="margin-bottom:10px">${barRow('Cattle 🐄',cattle,animals.length,'var(--brown-400)')}</div>
+    <div>${barRow('Buffalo 🦬',buffalo,animals.length,'var(--teal-300)')}</div>
+    <div style="margin-top:14px;font-size:12px;color:var(--text3)">Total: ${animals.length} registered</div>`;
+  const purposes={};
+  animals.forEach(a=>(a.purpose||[]).forEach(p=>purposes[p]=(purposes[p]||0)+1));
+  purpEl.innerHTML=Object.entries(purposes).length?Object.entries(purposes).map(([p,c])=>
+    `<div style="margin-bottom:8px">${barRow(p,c,animals.length,'var(--brown-500)')}</div>`).join('')+'<div style="font-size:12px;color:var(--text3);margin-top:10px">Multiple purposes per animal counted</div>':
+    '<div class="empty-state" style="padding:16px"><p>No data</p></div>';
+  const statuses={};
+  animals.forEach(a=>statuses[a.status||'Healthy']=(statuses[a.status||'Healthy']||0)+1);
+  healthEl.innerHTML=Object.entries(statuses).length?Object.entries(statuses).map(([s,c])=>
+    `<div style="margin-bottom:8px">${barRow(s,c,animals.length,s==='Healthy'?'var(--green-600)':s==='Sick'?'var(--red-600)':'var(--amber-600)')}</div>`).join(''):
+    '<div class="empty-state" style="padding:16px"><p>No data</p></div>';
+}
+
+function barRow(label,count,total,color){
+  const pct=total?Math.round(count/total*100):0;
+  return`<div style="display:flex;align-items:center;gap:8px">
+    <div style="min-width:90px;font-size:12px;color:var(--text2);font-weight:500">${label}</div>
+    <div style="flex:1;background:var(--paper2);border-radius:4px;height:10px;overflow:hidden">
+      <div style="width:${pct}%;height:100%;background:${color};border-radius:4px;transition:width 0.5s"></div>
+    </div>
+    <div style="font-size:12px;font-weight:700;color:var(--brown-800);min-width:28px">${count}</div>
+  </div>`;
+}
+
+// ══════════ REGISTER PAGE ══════════
+function renderRegisterPage(){
+  document.getElementById('reg-form-host').innerHTML=animalFormHTML(null)+`
+    <div style="display:flex;gap:10px;margin-top:6px">
+      <button class="topbar-btn btn-primary" onclick="saveAnimalFromPage()">✅ Save Animal</button>
+      <button class="topbar-btn btn-outline" onclick="navTo('animals')">Cancel</button>
+    </div>`;
+}
+
+function saveAnimalFromPage(){
+  const d=getFormData();
+  if(!d.tagId||!d.name||!d.type||!d.breed){alert('Fill in Tag ID, Name, Type and Breed.');return;}
+  animals.push({id:uid(),registeredAt:new Date().toISOString(),...d});
+  save();
+  alert(`✅ ${d.name} registered successfully!`);
+  navTo('animals');
+}
+
+// ══════════ EXPORT / IMPORT ══════════
+function exportCSV(){
+  if(!animals.length){alert('No animals to export.');return;}
+  const headers=['ID','TagID','Name','Type','Breed','Gender','DOB','Weight(kg)','Purpose','Status','Lactation','LastCalving','Source','PurchaseDate','Price','Notes'];
+  const rows=animals.map(a=>[a.id,a.tagId,a.name,a.type,a.breed,a.gender,a.dob,a.weight,(a.purpose||[]).join(';'),a.status,a.lactation,a.lastCalving,a.source,a.purchaseDate,a.price,(a.notes||'').replace(/,/g,';')]);
+  const csv=[headers,...rows].map(r=>r.map(c=>`"${c||''}"`).join(',')).join('\n');
+  download('bovine_animals_'+new Date().toISOString().split('T')[0]+'.csv',csv,'text/csv');
+}
+
+function exportJSON(){
+  download('bovine_data_'+new Date().toISOString().split('T')[0]+'.json',JSON.stringify({animals,healthRecords,milkRecords},null,2),'application/json');
+}
+
+function importJSON(){document.getElementById('importFile').click()}
+function handleImport(e){
+  const file=e.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=evt=>{
+    try{
+      const d=JSON.parse(evt.target.result);
+      if(d.animals) animals=[...animals,...d.animals.filter(na=>!animals.find(a=>a.id===na.id))];
+      if(d.healthRecords) healthRecords=[...healthRecords,...d.healthRecords];
+      if(d.milkRecords) milkRecords=[...milkRecords,...d.milkRecords];
+      save();alert(`✅ Imported ${d.animals?.length||0} animals.`);
+      renderDashboard();renderAnimalTable();
+    }catch{alert('Invalid JSON file.');}
+  };reader.readAsText(file);
+  e.target.value='';
+}
+
+function download(filename,content,type){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type}));
+  a.download=filename;a.click();
+}
+
+// ══════════ MOBILE ══════════
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('open');
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+}
+
+// ══════════ UTILS ══════════
+function cap(s){return s?s[0].toUpperCase()+s.slice(1):''}
+
+// ══════════ INIT ══════════
+updateNavBadge();
+renderDashboard();
+renderBreedGuide();
+</script>
+</body>
+</html>
